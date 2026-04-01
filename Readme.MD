@@ -49,7 +49,7 @@ func azure functionapp publish <LITE-FUNCTION-APP>
 # Wait some minutes untill azure permissions propagate
 # Now the permissions exist and the remining resources can be deployed
 cd ../../infra
-terraform --auto-approve --apply --var="deployment_id=<YOUR-ID>" --var="enable_event_grid_subscription=false"
+terraform --auto-approve --apply --var="deployment_id=<YOUR-ID>" --var="enable_event_grid_subscription=true"
 ```
 
 ---
