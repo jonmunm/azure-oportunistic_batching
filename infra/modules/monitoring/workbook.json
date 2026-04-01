@@ -1,0 +1,900 @@
+{
+    "version": "Notebook/1.0",
+    "items": [
+        {
+            "type": 1,
+            "content": {
+                "json": "# Oportunistic Batching"
+            },
+            "name": "text - 0"
+        },
+        {
+            "type": 9,
+            "content": {
+                "version": "KqlParameterItem/1.0",
+                "crossComponentResources": [
+                    "${rg_id}"
+                ],
+                "parameters": [
+                    {
+                        "id": "7e3eab27-4905-41be-ab7a-e12cd5508659",
+                        "version": "KqlParameterItem/1.0",
+                        "name": "TimeRange",
+                        "type": 4,
+                        "isRequired": true,
+                        "typeSettings": {
+                            "selectableValues": [
+                                {
+                                    "durationMs": 300000
+                                },
+                                {
+                                    "durationMs": 900000
+                                },
+                                {
+                                    "durationMs": 1800000
+                                },
+                                {
+                                    "durationMs": 3600000
+                                },
+                                {
+                                    "durationMs": 14400000
+                                },
+                                {
+                                    "durationMs": 43200000
+                                }
+                            ],
+                            "allowCustom": true
+                        },
+                        "timeContext": {
+                            "durationMs": 86400000
+                        },
+                        "value": {
+                            "durationMs": 900000,
+                            "endTime": "2026-03-20T00:55:00.000Z"
+                        }
+                    },
+                    {
+                        "id": "d6894036-e178-497e-8284-e931d5157a00",
+                        "version": "KqlParameterItem/1.0",
+                        "name": "CurrentTab",
+                        "type": 1,
+                        "isHiddenWhenLocked": true
+                    }
+                ],
+                "style": "pills",
+                "queryType": 0,
+                "resourceType": "microsoft.operationalinsights/workspaces"
+            },
+            "name": "parameters - 3"
+        },
+        {
+            "type": 11,
+            "content": {
+                "version": "LinkItem/1.0",
+                "style": "tabs",
+                "links": [
+                    {
+                        "id": "4e47613e-d0f0-494c-9244-6a43f49fbb48",
+                        "cellValue": "CurrentTab",
+                        "linkTarget": "parameter",
+                        "linkLabel": "Durations",
+                        "subTarget": "Duration",
+                        "style": "link"
+                    },
+                    {
+                        "id": "4e4fa0a7-1eb8-4189-bdb6-5fa3cf92171b",
+                        "cellValue": "CurrentTab",
+                        "linkTarget": "parameter",
+                        "linkLabel": "Executions",
+                        "subTarget": "Execution",
+                        "style": "link"
+                    },
+                    {
+                        "id": "cd0329ef-fd20-4cf1-863e-d8aac816effa",
+                        "cellValue": "CurrentTab",
+                        "linkTarget": "parameter",
+                        "linkLabel": "Rows",
+                        "subTarget": "Row",
+                        "style": "link"
+                    },
+                    {
+                        "id": "f00c8940-1b96-44e2-b475-de06ebd5aa0b",
+                        "cellValue": "CurrentTab",
+                        "linkTarget": "parameter",
+                        "linkLabel": "MB",
+                        "subTarget": "Mb",
+                        "style": "link"
+                    }
+                ]
+            },
+            "name": "links - 6"
+        },
+        {
+            "type": 12,
+            "content": {
+                "version": "NotebookGroup/1.0",
+                "groupType": "editable",
+                "items": [
+                    {
+                        "type": 1,
+                        "content": {
+                            "json": "## Executions"
+                        },
+                        "name": "text - 1 - Copy"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.insights/components",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${claim_check_worker_app_insights_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 43200000
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${claim_check_worker_function_name} Count",
+                                    "aggregation": 1,
+                                    "columnName": "Count"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${claim_check_worker_function_name} Failures",
+                                    "aggregation": 1,
+                                    "columnName": "Failures"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${claim_check_worker_function_name} Successes",
+                                    "aggregation": 1,
+                                    "columnName": "Successes"
+                                }
+                            ],
+                            "title": "Claim Check",
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "33",
+                        "name": "metric - 0"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.insights/components",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${lite_worker_app_insights_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 43200000
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${lite_worker_function_name} Count",
+                                    "aggregation": 1,
+                                    "columnName": "Count"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${lite_worker_function_name} Failures",
+                                    "aggregation": 1,
+                                    "columnName": "Failures"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${lite_worker_function_name} Successes",
+                                    "aggregation": 1,
+                                    "columnName": "Successes"
+                                }
+                            ],
+                            "title": "Lite",
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "33",
+                        "name": "metric - 0 - Copy"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.insights/components",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${heavy_worker_app_insights_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 0
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${heavy_worker_function_name} Count",
+                                    "aggregation": 1,
+                                    "splitBy": null,
+                                    "columnName": "Count"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${heavy_worker_function_name} Failures",
+                                    "aggregation": 1,
+                                    "columnName": "Failures"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${heavy_worker_function_name} Successes",
+                                    "aggregation": 1,
+                                    "columnName": "Successes"
+                                }
+                            ],
+                            "title": "Heavy",
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "33",
+                        "name": "metric - 0 - Copy - Copy"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.insights/components",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${dispatcher_app_insights_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 43200000
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${dispatcher_function_name} Count",
+                                    "aggregation": 1,
+                                    "columnName": "Count"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${dispatcher_function_name} Failures",
+                                    "aggregation": 1,
+                                    "columnName": "Failures"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${dispatcher_function_name} Successes",
+                                    "aggregation": 1,
+                                    "columnName": "Successes"
+                                }
+                            ],
+                            "title": "Dispatcher",
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "100",
+                        "name": "metric - 0 - Copy - Copy - Copy"
+                    }
+                ]
+            },
+            "conditionalVisibility": {
+                "parameterName": "CurrentTab",
+                "comparison": "isEqualTo",
+                "value": "Execution"
+            },
+            "name": "executions"
+        },
+        {
+            "type": 12,
+            "content": {
+                "version": "NotebookGroup/1.0",
+                "groupType": "editable",
+                "items": [
+                    {
+                        "type": 1,
+                        "content": {
+                            "json": "## Durations"
+                        },
+                        "name": "text - 1"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.insights/components",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${claim_check_worker_app_insights_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 43200000
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${claim_check_worker_function_name} MaxDurationMs",
+                                    "aggregation": 3,
+                                    "columnName": "Max Duration"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${claim_check_worker_function_name} MinDurationMs",
+                                    "aggregation": 2,
+                                    "columnName": "Min Duration"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${claim_check_worker_function_name} AvgDurationMs",
+                                    "aggregation": 4,
+                                    "columnName": "Avg Duration"
+                                }
+                            ],
+                            "title": "Claim Check",
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "33",
+                        "name": "metric - 0"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.insights/components",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${lite_worker_app_insights_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 43200000
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${lite_worker_function_name} MaxDurationMs",
+                                    "aggregation": 3,
+                                    "columnName": "Max Duration"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${lite_worker_function_name} MinDurationMs",
+                                    "aggregation": 2,
+                                    "columnName": "Min Duration"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${lite_worker_function_name} AvgDurationMs",
+                                    "aggregation": 4,
+                                    "columnName": "Avg Duration"
+                                }
+                            ],
+                            "title": "Lite",
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "33",
+                        "name": "metric - 0 - Copy"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.insights/components",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${heavy_worker_app_insights_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 43200000
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${heavy_worker_function_name} MaxDurationMs",
+                                    "aggregation": 3,
+                                    "columnName": "Max Duration"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${heavy_worker_function_name} MinDurationMs",
+                                    "aggregation": 2,
+                                    "columnName": "Min Duration"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${heavy_worker_function_name} AvgDurationMs",
+                                    "aggregation": 4,
+                                    "columnName": "Avg Duration"
+                                }
+                            ],
+                            "title": "Heavy",
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "33",
+                        "name": "metric - 0 - Copy - Copy"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.insights/components",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${dispatcher_app_insights_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 43200000
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${dispatcher_function_name} MaxDurationMs",
+                                    "aggregation": 3,
+                                    "columnName": "Max Duration"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${dispatcher_function_name} MinDurationMs",
+                                    "aggregation": 2,
+                                    "columnName": "Min Duration"
+                                },
+                                {
+                                    "namespace": "azure.applicationinsights",
+                                    "metric": "azure.applicationinsights--${dispatcher_function_name} AvgDurationMs",
+                                    "aggregation": 4,
+                                    "columnName": "Avg Duration"
+                                }
+                            ],
+                            "title": "Dispatcher",
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "100",
+                        "name": "metric - 0 - Copy - Copy - Copy"
+                    }
+                ]
+            },
+            "conditionalVisibility": {
+                "parameterName": "CurrentTab",
+                "comparison": "isEqualTo",
+                "value": "Duration"
+            },
+            "name": "durations"
+        },
+        {
+            "type": 12,
+            "content": {
+                "version": "NotebookGroup/1.0",
+                "groupType": "editable",
+                "items": [
+                    {
+                        "type": 1,
+                        "content": {
+                            "json": "## Rows"
+                        },
+                        "name": "text - 1"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.storage/storageaccounts",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${main_storage_account_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 43200000
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "oportunistic batching",
+                                    "metric": "oportunistic batching--Rows",
+                                    "aggregation": 1,
+                                    "columnName": "Rows"
+                                }
+                            ],
+                            "title": "Claim Check",
+                            "filters": [
+                                {
+                                    "id": "1",
+                                    "key": "Worker Type",
+                                    "operator": 0,
+                                    "values": [
+                                        "Claim Check"
+                                    ]
+                                }
+                            ],
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "33",
+                        "name": "metric - 0"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.storage/storageaccounts",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${main_storage_account_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 43200000
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "oportunistic batching",
+                                    "metric": "oportunistic batching--Rows",
+                                    "aggregation": 1,
+                                    "columnName": "Rows"
+                                }
+                            ],
+                            "title": "Lite",
+                            "filters": [
+                                {
+                                    "id": "1",
+                                    "key": "Worker Type",
+                                    "operator": 0,
+                                    "values": [
+                                        "Lite"
+                                    ]
+                                }
+                            ],
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "33",
+                        "name": "metric - 0 - Copy"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.storage/storageaccounts",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${main_storage_account_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 0
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "oportunistic batching",
+                                    "metric": "oportunistic batching--Rows",
+                                    "aggregation": 1,
+                                    "splitBy": null,
+                                    "columnName": "Rows"
+                                }
+                            ],
+                            "title": "Heavy",
+                            "filters": [
+                                {
+                                    "id": "1",
+                                    "key": "Worker Type",
+                                    "operator": 0,
+                                    "values": [
+                                        "Heavy"
+                                    ]
+                                }
+                            ],
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "33",
+                        "name": "metric - 0 - Copy - Copy"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.storage/storageaccounts",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${main_storage_account_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 0
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "oportunistic batching",
+                                    "metric": "oportunistic batching--Rows",
+                                    "aggregation": 1,
+                                    "splitBy": null,
+                                    "columnName": "Rows"
+                                }
+                            ],
+                            "title": "Lite + Heavy",
+                            "filters": [
+                                {
+                                    "id": "1",
+                                    "key": "Worker Type",
+                                    "operator": 0,
+                                    "values": [
+                                        "Lite",
+                                        "Heavy"
+                                    ]
+                                }
+                            ],
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "100",
+                        "name": "metric - 0 - Copy - Copy - Copy"
+                    }
+                ]
+            },
+            "conditionalVisibility": {
+                "parameterName": "CurrentTab",
+                "comparison": "isEqualTo",
+                "value": "Row"
+            },
+            "name": "rows"
+        },
+        {
+            "type": 12,
+            "content": {
+                "version": "NotebookGroup/1.0",
+                "groupType": "editable",
+                "items": [
+                    {
+                        "type": 1,
+                        "content": {
+                            "json": "## Size"
+                        },
+                        "name": "text - 1"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.storage/storageaccounts",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${main_storage_account_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 43200000
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "oportunistic batching",
+                                    "metric": "oportunistic batching--File Size",
+                                    "aggregation": 1,
+                                    "columnName": "File Size"
+                                }
+                            ],
+                            "title": "Claim Check",
+                            "filters": [
+                                {
+                                    "id": "1",
+                                    "key": "Worker Type",
+                                    "operator": 0,
+                                    "values": [
+                                        "Claim Check"
+                                    ]
+                                }
+                            ],
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "33",
+                        "name": "metric - 0"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.storage/storageaccounts",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${main_storage_account_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 43200000
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "oportunistic batching",
+                                    "metric": "oportunistic batching--File Size",
+                                    "aggregation": 1,
+                                    "columnName": "File Size"
+                                }
+                            ],
+                            "title": "Lite",
+                            "filters": [
+                                {
+                                    "id": "1",
+                                    "key": "Worker Type",
+                                    "operator": 0,
+                                    "values": [
+                                        "Lite"
+                                    ]
+                                }
+                            ],
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "33",
+                        "name": "metric - 0 - Copy"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.storage/storageaccounts",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${main_storage_account_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 0
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "oportunistic batching",
+                                    "metric": "oportunistic batching--File Size",
+                                    "aggregation": 1,
+                                    "splitBy": null,
+                                    "columnName": "File Size"
+                                }
+                            ],
+                            "title": "Heavy",
+                            "filters": [
+                                {
+                                    "id": "1",
+                                    "key": "Worker Type",
+                                    "operator": 0,
+                                    "values": [
+                                        "Heavy"
+                                    ]
+                                }
+                            ],
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "33",
+                        "name": "metric - 0 - Copy - Copy"
+                    },
+                    {
+                        "type": 10,
+                        "content": {
+                            "chartId": "workbook6d81a51e-e4b0-4e3d-8fb8-0cb48ddf33ea",
+                            "version": "MetricsItem/2.0",
+                            "size": 1,
+                            "chartType": 2,
+                            "resourceType": "microsoft.storage/storageaccounts",
+                            "metricScope": 0,
+                            "resourceIds": [
+                                "${main_storage_account_id}"
+                            ],
+                            "timeContextFromParameter": "TimeRange",
+                            "timeContext": {
+                                "durationMs": 0
+                            },
+                            "metrics": [
+                                {
+                                    "namespace": "oportunistic batching",
+                                    "metric": "oportunistic batching--File Size",
+                                    "aggregation": 1,
+                                    "splitBy": null,
+                                    "columnName": "File Size"
+                                }
+                            ],
+                            "title": "Lite + Heavy",
+                            "filters": [
+                                {
+                                    "id": "1",
+                                    "key": "Worker Type",
+                                    "operator": 0,
+                                    "values": [
+                                        "Lite",
+                                        "Heavy"
+                                    ]
+                                }
+                            ],
+                            "gridSettings": {
+                                "rowLimit": 10000
+                            }
+                        },
+                        "customWidth": "100",
+                        "name": "metric - 0 - Copy - Copy - Copy"
+                    }
+                ]
+            },
+            "conditionalVisibility": {
+                "parameterName": "CurrentTab",
+                "comparison": "isEqualTo",
+                "value": "Mb"
+            },
+            "name": "mbs"
+        }
+    ],
+    "fallbackResourceIds": [
+        "${rg_id}"
+    ],
+    "$schema": "https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json"
+}

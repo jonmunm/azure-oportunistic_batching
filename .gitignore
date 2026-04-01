@@ -1,0 +1,10 @@
+__*
+/**/__pycache__
+/**/.python_packages
+/**/.vscode
+/**/*.env
+/**/host.json
+/**/local.settings.json
+/**/.terraform
+/**/*tfstate*
+/**/*lock*

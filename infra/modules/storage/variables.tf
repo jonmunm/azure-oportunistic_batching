@@ -1,0 +1,12 @@
+variable "deployment_id" { type = string }
+variable "location" { type = string }
+variable "rg_name" { type = string }
+variable "main_storage_account_name" { type = string }
+variable "main_storage_container_name" { type = string }
+variable "main_storage_uami_name" { type = string }
+variable "dlq_storage_account_name" { type = string }
+variable "dlq_storage_container_name" { type = string }
+variable "dispatcher_storage_account_name" { type = string }
+variable "lite_worker_storage_account_name" { type = string }
+variable "heavy_worker_storage_account_name" { type = string }
+variable "claim_check_worker_storage_account_name" { type = string }

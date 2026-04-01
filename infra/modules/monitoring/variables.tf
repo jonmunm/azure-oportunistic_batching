@@ -1,0 +1,17 @@
+variable "deployment_id" { type = string }
+variable "location" { type = string }
+variable "rg_name" { type = string }
+variable "rg_id" { type = string }
+variable "la_namespace_name" { type = string }
+variable "main_storage_account_id" { type = string }
+variable "custom_log_table_name" { type = string }
+variable "data_collection_endpoint_name" { type = string }
+variable "data_collection_rule_name" { type = string }
+variable "dispatcher_app_insights_name" { type = string }
+variable "dispatcher_function_name" { type = string }
+variable "lite_worker_app_insights_name" { type = string }
+variable "lite_worker_function_name" { type = string }
+variable "heavy_worker_app_insights_name" { type = string }
+variable "heavy_worker_function_name" { type = string }
+variable "claim_check_worker_app_insights_name" { type = string }
+variable "claim_check_worker_function_name" { type = string }

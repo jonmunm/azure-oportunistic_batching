@@ -1,0 +1,17 @@
+variable "deployment_id" { type = string }
+variable "location" { type = string }
+variable "rg_name" { type = string }
+variable "oportunistic_batching_sb_namespace_name" { type = string }
+variable "oportunistic_batching_sb_topic_name" { type = string }
+variable "event_grid_name" { type = string }
+variable "event_grid_topic_name" { type = string }
+variable "claim_check_event_grid_subscription_name" { type = string }
+variable "lite_worker_subscription_name" { type = string }
+variable "heavy_worker_subscription_name" { type = string }
+variable "claim_check_worker_subscription_name" { type = string }
+variable "main_storage_id" { type = string }
+variable "dlq_storage_id" { type = string }
+variable "dlq_storage_container_name" { type = string }
+variable "file_size_threshold" { type = number }
+variable "claim_check_sb_namespace_name" { type = string }
+variable "claim_check_sb_topic_name" { type = string }

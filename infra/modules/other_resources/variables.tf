@@ -1,0 +1,15 @@
+variable "deployment_id" { type = string }
+# variable "location" { type = string }
+# variable "rg_name" { type = string }
+variable "main_storage_id" { type = string }
+# variable "event_grid_system" { type = any }
+# variable "event_grid_system_topic_id" { type = string }
+variable "event_grid_subscription_name" { type = string }
+# variable "event_grid_system_topic_principal_id" { type = string }
+# variable "dispatcher_function_app" { type = any }
+variable "dispatcher_function_app_id" { type = string }
+# variable "dispatcher_function_app_name" { type = string }
+variable "dispatcher_function_name" { type = string }
+variable "dlq_storage_id" { type = string }
+variable "dlq_storage_container_name" { type = string }
+variable "enable_event_grid_subscription" { type = bool }
